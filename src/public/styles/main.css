@@ -1,0 +1,856 @@
+/* ==========================================================================
+   ECOVIDA STORE - SISTEMA DE DISEÑO SOSTENIBLE
+   Aplicando Heurísticas de Nielsen y Leyes de UX
+   ========================================================================== */
+
+/* ==========================================================================
+   VARIABLES CSS - PALETA DE COLORES ECO-FRIENDLY
+   ========================================================================== */
+:root {
+  /* Paleta Principal */
+  --eco-primary: #2D5A27;        /* Verde bosque profundo */
+  --eco-secondary: #4A7C59;      /* Verde medio */
+  --eco-accent: #7FB069;         /* Verde claro */
+  --eco-light: #B7E4C7;         /* Verde muy claro */
+  --eco-neutral: #F8F6F0;        /* Beige natural */
+  --eco-warm: #E8E3D3;          /* Beige cálido */
+  --eco-dark: #1B2F1C;          /* Verde muy oscuro */
+  --eco-text: #2D2D2D;          /* Gris oscuro para texto */
+  --eco-white: #FFFFFF;
+  
+  /* Estados y Feedback */
+  --eco-success: #4CAF50;
+  --eco-warning: #FF9800;
+  --eco-error: #F44336;
+  --eco-info: #2196F3;
+  
+  /* Sombras y Profundidad */
+  --shadow-light: 0 2px 8px rgba(45, 90, 39, 0.1);
+  --shadow-medium: 0 4px 16px rgba(45, 90, 39, 0.15);
+  --shadow-heavy: 0 8px 32px rgba(45, 90, 39, 0.2);
+  
+  /* Tipografía */
+  --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-secondary: 'Georgia', 'Times New Roman', serif;
+  
+  /* Espaciado Sistema 8px */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-xxxl: 64px;
+  
+  /* Radios de Borde */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  
+  /* Transiciones */
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ==========================================================================
+   RESET Y BASE STYLES
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  color: var(--eco-text);
+  line-height: 1.6;
+  background-color: var(--eco-white);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   TIPOGRAFÍA JERÁRQUICA
+   Aplicando Ley de Miller (7±2 elementos) en jerarquía
+   ========================================================================== */
+
+/* Encabezados Principales */
+.eco-heading-1,
+h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--eco-primary);
+  margin: 0 0 var(--space-lg) 0;
+  letter-spacing: -0.02em;
+}
+
+.eco-heading-2,
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--eco-primary);
+  margin: 0 0 var(--space-md) 0;
+  letter-spacing: -0.01em;
+}
+
+.eco-heading-3,
+h3 {
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--eco-secondary);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.eco-heading-4,
+h4 {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--eco-secondary);
+  margin: 0 0 var(--space-sm) 0;
+}
+
+/* Texto del Cuerpo */
+.eco-body-large,
+.eco-lead {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--eco-text);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.eco-body,
+p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--eco-text);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.eco-body-small,
+.eco-caption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--eco-text);
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   SISTEMA DE BOTONES
+   Aplicando Ley de Fitts (tamaño adecuado para clic fácil)
+   ========================================================================== */
+
+.eco-btn {
+  /* Base button styles */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  
+  /* Ley de Fitts: Tamaño mínimo 44px para fácil interacción */
+  min-height: 44px;
+  min-width: 44px;
+  padding: var(--space-sm) var(--space-lg);
+  
+  /* Typography */
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: center;
+  letter-spacing: 0.025em;
+  
+  /* Visual */
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  
+  /* Transitions para feedback inmediato */
+  transition: all var(--transition-fast);
+  
+  /* Estados */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Botón Primario - Acciones principales */
+.eco-btn--primary {
+  background-color: var(--eco-primary);
+  color: var(--eco-white);
+  box-shadow: var(--shadow-light);
+}
+
+.eco-btn--primary:hover {
+  background-color: var(--eco-dark);
+  box-shadow: var(--shadow-medium);
+  transform: translateY(-2px);
+}
+
+.eco-btn--primary:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-light);
+}
+
+/* Botón Secundario */
+.eco-btn--secondary {
+  background-color: transparent;
+  color: var(--eco-primary);
+  border-color: var(--eco-primary);
+}
+
+.eco-btn--secondary:hover {
+  background-color: var(--eco-primary);
+  color: var(--eco-white);
+  box-shadow: var(--shadow-light);
+}
+
+/* Botón de Acento - Para destacar */
+.eco-btn--accent {
+  background-color: var(--eco-accent);
+  color: var(--eco-white);
+  box-shadow: var(--shadow-light);
+}
+
+.eco-btn--accent:hover {
+  background-color: var(--eco-secondary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+/* Botón Fantasma - Menos prominente */
+.eco-btn--ghost {
+  background-color: transparent;
+  color: var(--eco-secondary);
+  border: none;
+}
+
+.eco-btn--ghost:hover {
+  background-color: var(--eco-light);
+  color: var(--eco-primary);
+}
+
+/* Tamaños de Botones */
+.eco-btn--large {
+  min-height: 56px;
+  padding: var(--space-md) var(--space-xl);
+  font-size: 1.125rem;
+}
+
+.eco-btn--small {
+  min-height: 36px;
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.875rem;
+}
+
+/* Estados de Botones */
+.eco-btn:disabled,
+.eco-btn--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.eco-btn--loading {
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   TARJETAS Y CONTENEDORES
+   Aplicando Ley de Proximidad (elementos relacionados juntos)
+   ========================================================================== */
+
+.eco-card {
+  background-color: var(--eco-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-light);
+  padding: var(--space-lg);
+  transition: all var(--transition-medium);
+  border: 1px solid transparent;
+}
+
+.eco-card:hover {
+  box-shadow: var(--shadow-medium);
+  transform: translateY(-4px);
+  border-color: var(--eco-light);
+}
+
+.eco-card--elevated {
+  box-shadow: var(--shadow-medium);
+}
+
+.eco-card--product {
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.eco-card--product:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-heavy);
+}
+
+/* ==========================================================================
+   NAVEGACIÓN PRINCIPAL
+   Aplicando Heurística: Consistencia y Estándares
+   ========================================================================== */
+
+.eco-header {
+  background-color: var(--eco-white);
+  box-shadow: var(--shadow-light);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all var(--transition-fast);
+}
+
+.eco-header--scrolled {
+  box-shadow: var(--shadow-medium);
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.eco-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.eco-nav__logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--eco-primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.eco-nav__menu {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: var(--space-lg);
+}
+
+.eco-nav__item {
+  position: relative;
+}
+
+.eco-nav__link {
+  color: var(--eco-text);
+  text-decoration: none;
+  font-weight: 500;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.eco-nav__link:hover {
+  color: var(--eco-primary);
+  background-color: var(--eco-light);
+}
+
+.eco-nav__link--active {
+  color: var(--eco-primary);
+  background-color: var(--eco-light);
+}
+
+/* Indicador visual de página activa */
+.eco-nav__link--active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2px;
+  background-color: var(--eco-primary);
+  border-radius: 1px;
+}
+
+/* ==========================================================================
+   PRODUCTOS Y TIENDA
+   Aplicando Heurística: Visibilidad del Estado del Sistema
+   ========================================================================== */
+
+.eco-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+}
+
+.eco-product-card {
+  background: var(--eco-white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-light);
+  transition: all var(--transition-medium);
+  position: relative;
+}
+
+.eco-product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-heavy);
+}
+
+.eco-product-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform var(--transition-medium);
+}
+
+.eco-product-card:hover .eco-product-image {
+  transform: scale(1.05);
+}
+
+.eco-product-content {
+  padding: var(--space-md);
+}
+
+.eco-product-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--eco-primary);
+  margin: 0 0 var(--space-xs) 0;
+  line-height: 1.4;
+}
+
+.eco-product-description {
+  font-size: 0.875rem;
+  color: var(--eco-text);
+  opacity: 0.8;
+  margin: 0 0 var(--space-md) 0;
+  line-height: 1.5;
+}
+
+.eco-product-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--eco-primary);
+  margin: 0 0 var(--space-md) 0;
+}
+
+.eco-product-actions {
+  display: flex;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* Badge de sostenibilidad */
+.eco-badge {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  background-color: var(--eco-accent);
+  color: var(--eco-white);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-xl);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   FORMULARIOS Y INPUTS
+   Aplicando Heurística: Prevención de Errores
+   ========================================================================== */
+
+.eco-form-group {
+  margin-bottom: var(--space-lg);
+}
+
+.eco-label {
+  display: block;
+  font-weight: 500;
+  color: var(--eco-text);
+  margin-bottom: var(--space-xs);
+  font-size: 0.875rem;
+}
+
+.eco-input,
+.eco-textarea,
+.eco-select {
+  width: 100%;
+  padding: var(--space-md);
+  border: 2px solid var(--eco-warm);
+  border-radius: var(--radius-md);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  transition: all var(--transition-fast);
+  background-color: var(--eco-white);
+}
+
+.eco-input:focus,
+.eco-textarea:focus,
+.eco-select:focus {
+  outline: none;
+  border-color: var(--eco-primary);
+  box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.1);
+}
+
+.eco-input--error {
+  border-color: var(--eco-error);
+}
+
+.eco-form-error {
+  color: var(--eco-error);
+  font-size: 0.875rem;
+  margin-top: var(--space-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* ==========================================================================
+   CARRITO Y CHECKOUT
+   Aplicando Ley de Hick (simplificar decisiones)
+   ========================================================================== */
+
+.eco-cart-sidebar {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 400px;
+  height: 100vh;
+  background-color: var(--eco-white);
+  box-shadow: var(--shadow-heavy);
+  transition: right var(--transition-medium);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+}
+
+.eco-cart-sidebar--open {
+  right: 0;
+}
+
+.eco-cart-header {
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--eco-warm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eco-cart-content {
+  flex: 1;
+  padding: var(--space-lg);
+  overflow-y: auto;
+}
+
+.eco-cart-footer {
+  padding: var(--space-lg);
+  border-top: 1px solid var(--eco-warm);
+  background-color: var(--eco-neutral);
+}
+
+.eco-cart-item {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--eco-warm);
+}
+
+.eco-cart-item:last-child {
+  border-bottom: none;
+}
+
+.eco-cart-item-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.eco-cart-item-info {
+  flex: 1;
+}
+
+.eco-cart-item-title {
+  font-weight: 600;
+  color: var(--eco-primary);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.eco-cart-item-price {
+  font-weight: 700;
+  color: var(--eco-secondary);
+}
+
+/* ==========================================================================
+   TESTIMONIOS Y CONFIANZA
+   Aplicando Heurística: Coincidencia con el Mundo Real
+   ========================================================================== */
+
+.eco-testimonials {
+  background-color: var(--eco-neutral);
+  padding: var(--space-xxxl) 0;
+}
+
+.eco-testimonial-card {
+  background: var(--eco-white);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-light);
+  text-align: center;
+  position: relative;
+}
+
+.eco-testimonial-quote {
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--eco-text);
+  margin-bottom: var(--space-lg);
+  line-height: 1.6;
+}
+
+.eco-testimonial-quote::before {
+  content: '"';
+  font-size: 3rem;
+  color: var(--eco-light);
+  position: absolute;
+  top: var(--space-md);
+  left: var(--space-md);
+}
+
+.eco-testimonial-author {
+  font-weight: 600;
+  color: var(--eco-primary);
+}
+
+/* ==========================================================================
+   INDICADORES DE IMPACTO
+   Aplicando Heurística: Estética y Diseño Minimalista
+   ========================================================================== */
+
+.eco-impact-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-lg);
+  padding: var(--space-xxxl) 0;
+}
+
+.eco-stat-card {
+  text-align: center;
+  padding: var(--space-xl);
+  background: linear-gradient(135deg, var(--eco-light), var(--eco-accent));
+  border-radius: var(--radius-lg);
+  color: var(--eco-white);
+}
+
+.eco-stat-number {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  line-height: 1;
+}
+
+.eco-stat-label {
+  font-size: 1rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   MICROINTERACCIONES Y LOADING STATES
+   Aplicando Heurística: Feedback Visible del Sistema
+   ========================================================================== */
+
+.eco-loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--eco-light);
+  border-radius: 50%;
+  border-top-color: var(--eco-primary);
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.eco-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+.eco-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   Aplicando principios de diseño móvil primero
+   ========================================================================== */
+
+/* Mobile First - Base styles arriba son mobile */
+
+/* Tablet */
+@media (min-width: 768px) {
+  .eco-nav__menu {
+    gap: var(--space-xl);
+  }
+  
+  .eco-product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-xl);
+  }
+  
+  .eco-impact-stats {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .eco-nav {
+    padding: var(--space-lg) var(--space-xl);
+  }
+  
+  .eco-product-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-xxl);
+  }
+  
+  .eco-cart-sidebar {
+    width: 450px;
+    right: -450px;
+  }
+}
+
+/* ==========================================================================
+   UTILIDADES
+   Clases helper para aplicación rápida
+   ========================================================================== */
+
+/* Espaciado */
+.eco-mt-0 { margin-top: 0; }
+.eco-mt-sm { margin-top: var(--space-sm); }
+.eco-mt-md { margin-top: var(--space-md); }
+.eco-mt-lg { margin-top: var(--space-lg); }
+.eco-mt-xl { margin-top: var(--space-xl); }
+
+.eco-mb-0 { margin-bottom: 0; }
+.eco-mb-sm { margin-bottom: var(--space-sm); }
+.eco-mb-md { margin-bottom: var(--space-md); }
+.eco-mb-lg { margin-bottom: var(--space-lg); }
+.eco-mb-xl { margin-bottom: var(--space-xl); }
+
+.eco-p-0 { padding: 0; }
+.eco-p-sm { padding: var(--space-sm); }
+.eco-p-md { padding: var(--space-md); }
+.eco-p-lg { padding: var(--space-lg); }
+.eco-p-xl { padding: var(--space-xl); }
+
+/* Texto */
+.eco-text-center { text-align: center; }
+.eco-text-left { text-align: left; }
+.eco-text-right { text-align: right; }
+
+.eco-text-primary { color: var(--eco-primary); }
+.eco-text-secondary { color: var(--eco-secondary); }
+.eco-text-accent { color: var(--eco-accent); }
+
+/* Layout */
+.eco-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+.eco-flex {
+  display: flex;
+}
+
+.eco-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eco-grid {
+  display: grid;
+}
+
+/* Visibilidad */
+.eco-hidden {
+  display: none;
+}
+
+.eco-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   ACCESIBILIDAD Y FOCUS STATES
+   Cumpliendo con WCAG 2.1 AA
+   ========================================================================== */
+
+.eco-btn:focus-visible,
+.eco-input:focus-visible,
+.eco-nav__link:focus-visible {
+  outline: 2px solid var(--eco-primary);
+  outline-offset: 2px;
+}
+
+/* Reducir movimiento para usuarios sensibles */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   DARK MODE SUPPORT (Futuro)
+   ========================================================================== */
+
+@media (prefers-color-scheme: dark) {
+  /* Variables para modo oscuro se pueden agregar aquí en el futuro */
+}
