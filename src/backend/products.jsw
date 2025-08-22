@@ -1,0 +1,140 @@
+// products.jsw - Módulo backend accesible desde el frontend para obtener productos
+// Uso: import { getProducts, getProductById } from 'backend/products.jsw';
+// Mantiene la fuente de datos centralizada (aquí se podría reemplazar por una colección en Content Manager más adelante)
+
+/**
+ * Estructura de producto
+ * {
+ *   id: string,
+ *   nombre: string,
+ *   descripcion: string,
+ *   precio: number,
+ *   impacto: string,
+ *   imagen: string (ruta pública),
+ *   categoria: string,
+ *   variantes?: Array<{id:string,label:string}>
+ * }
+ */
+
+const productos = [
+  {
+    id: 'botella-acero',
+    nombre: 'Botella de Acero Inoxidable 750ml',
+    descripcion: 'Botella reutilizable de acero inoxidable libre de BPA, mantiene temperatura por horas.',
+    precio: 22.5,
+    impacto: 'Reemplaza cientos de botellas plásticas desechables al año.',
+    imagen: '/public/img/botella.jpg',
+    categoria: 'Hidratación',
+    variantes: [
+      { id: 'plateada', label: 'Plateada' },
+      { id: 'verde-oliva', label: 'Verde oliva' }
+    ]
+  },
+  {
+    id: 'cepillo-bambu',
+    nombre: 'Cepillo de Dientes de Bambú',
+    descripcion: 'Cepillo biodegradable con cerdas suaves de origen vegetal.',
+    precio: 3.8,
+    impacto: 'Reduce plástico en productos de higiene diarios.',
+    imagen: '/public/img/cepillo-bambu.jpg',
+    categoria: 'Higiene'
+  },
+  {
+    id: 'bolsas-tela',
+    nombre: 'Pack 3 Bolsas de Tela Reutilizables',
+    descripcion: 'Bolsas resistentes de algodón orgánico para compras.',
+    precio: 12.0,
+    impacto: 'Evita el uso de bolsas plásticas de un solo uso.',
+    imagen: '/public/img/bolsas-tela.jpg',
+    categoria: 'Hogar'
+  },
+  {
+    id: 'pitillos-metal',
+    nombre: 'Set 4 Pitillos Metálicos + Cepillo',
+    descripcion: 'Pitillos de acero reutilizables con cepillo limpiador.',
+    precio: 6.5,
+    impacto: 'Sustituye decenas de pitillos plásticos por mes.',
+    imagen: '/public/img/pitillos-metal.jpg',
+    categoria: 'Cocina'
+  },
+  {
+    id: 'jabón-solido',
+    nombre: 'Jabón Sólido Natural',
+    descripcion: 'Jabón artesanal sin sulfatos ni parabenos en empaque compostable.',
+    precio: 5.9,
+    impacto: 'Disminuye envases plásticos en higiene personal.',
+    imagen: '/public/img/jabon-solido.jpg',
+    categoria: 'Higiene'
+  },
+  {
+    id: 'esponja-luffa',
+    nombre: 'Esponja Vegetal Luffa',
+    descripcion: 'Esponja exfoliante 100% vegetal y compostable.',
+    precio: 4.2,
+    impacto: 'Alternativa natural a esponjas sintéticas.',
+    imagen: '/public/img/esponja-luffa.jpg',
+    categoria: 'Higiene'
+  },
+  {
+    id: 'cafe-reutilizable',
+    nombre: 'Vaso Reutilizable para Café 400ml',
+    descripcion: 'Vaso de fibra de bambú y silicona grado alimenticio.',
+    precio: 14.0,
+    impacto: 'Reduce vasos descartables en cafeterías.',
+    imagen: '/public/img/vaso-cafe.jpg',
+    categoria: 'Hidratación'
+  },
+  {
+    id: 'cubiertos-bambu',
+    nombre: 'Set de Cubiertos de Bambú',
+    descripcion: 'Tenedor, cuchillo, cuchara y funda de transporte.',
+    precio: 8.7,
+    impacto: 'Evita cubiertos plásticos de un solo uso.',
+    imagen: '/public/img/cubiertos-bambu.jpg',
+    categoria: 'Cocina'
+  },
+  {
+    id: 'bolsa-red',
+    nombre: 'Bolsa de Red para Frutas',
+    descripcion: 'Bolsa ligera reutilizable para compras a granel.',
+    precio: 3.5,
+    impacto: 'Disminuye uso de pequeñas bolsas plásticas.',
+    imagen: '/public/img/bolsa-red.jpg',
+    categoria: 'Hogar'
+  },
+  {
+    id: 'toalla-microfibra',
+    nombre: 'Toalla de Microfibra Reciclada',
+    descripcion: 'Fabricada con fibras recicladas, secado rápido.',
+    precio: 18.9,
+    impacto: 'Impulsa economía circular con materiales reciclados.',
+    imagen: '/public/img/toalla-reciclada.jpg',
+    categoria: 'Hogar'
+  }
+];
+
+export function getProducts({ categoria, minPrecio, maxPrecio } = {}) {
+  return productos.filter(p => {
+    const matchCat = categoria ? p.categoria === categoria : true;
+    const matchMin = typeof minPrecio === 'number' ? p.precio >= minPrecio : true;
+    const matchMax = typeof maxPrecio === 'number' ? p.precio <= maxPrecio : true;
+    return matchCat && matchMin && matchMax;
+  });
+}
+
+export function getProductById(id) {
+  return productos.find(p => p.id === id) || null;
+}
+
+export function getCategories() {
+  return [...new Set(productos.map(p => p.categoria))];
+}
+
+// Métricas sencillas de impacto (mock)
+export function getImpactMetrics() {
+  return {
+    botellasPlasticoEvitadas: 12480,
+    bolsasPlasticasEvitadas: 8420,
+    apoyoProveedoresLocales: 37 // % del catálogo producido localmente (mock)
+  };
+}
